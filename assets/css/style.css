@@ -732,58 +732,218 @@ section {
 /*--------------------------------------------------------------
 # Video Creatives
 --------------------------------------------------------------*/
+.videos {
+  padding: 80px 0;
+  background: radial-gradient(
+      circle at 85% 0%,
+      rgba(5, 99, 187, 0.45),
+      transparent 50%
+    ),
+    #0d1826;
+  color: #b9c6d4;
+}
+
+.videos .section-title h2 {
+  color: #fff;
+}
+
+.videos .section-title h2::before {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.videos .section-title h2::after {
+  background: #4aa3f5;
+}
+
+.videos .video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
 .videos .video-card {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  margin-bottom: 30px;
-  background: #fff;
-  border-radius: 8px;
+  color: inherit;
+  background: #16253a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 15px rgba(69, 80, 91, 0.12);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-/* Height = the video's own ratio + Instagram's 54px header (its footer is cropped) */
-.videos .video-embed {
+.videos .video-card:hover,
+.videos .video-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: #4aa3f5;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.videos .video-card:focus-visible {
+  outline: 3px solid #4aa3f5;
+  outline-offset: 3px;
+}
+
+.videos .video-frame {
   position: relative;
-  height: 0;
-  padding-bottom: calc(125% + 54px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0a121d;
 }
 
-.videos .video-embed-wide {
-  padding-bottom: calc(56.25% + 54px);
-}
-
-.videos .video-embed iframe {
+/* Shift the embed up to hide Instagram's 54px header, and let the frame crop
+   its footer. Clicks go to the card link, not the embed. */
+.videos .video-frame iframe {
   position: absolute;
-  inset: 0;
+  top: -54px;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 162px);
   border: 0;
+  pointer-events: none;
+  /* Slight overscan hides sub-pixel edges */
+  transform: scale(1.01);
 }
 
 .videos .video-info {
-  padding: 20px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   flex-grow: 1;
+  padding: 22px;
+}
+
+.videos .video-tag {
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(74, 163, 245, 0.15);
+  color: #7cbdf9;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .videos .video-info h3 {
-  font-size: 18px;
+  margin-bottom: 8px;
+  font-size: 19px;
   font-weight: 700;
-  color: #45505b;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: #fff;
 }
 
 .videos .video-info p {
+  margin-bottom: 18px;
   font-size: 14px;
-  margin-bottom: 15px;
+  line-height: 1.6;
 }
 
-.videos .video-info a {
+.videos .video-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: auto;
   font-size: 14px;
   font-weight: 600;
+  color: #7cbdf9;
+}
+
+.videos .video-cta i {
+  font-size: 18px;
+}
+
+.videos .video-cta .bx-right-arrow-alt {
+  transition: transform 0.3s;
+}
+
+.videos .video-card:hover .bx-right-arrow-alt {
+  transform: translateX(5px);
+}
+
+.videos .video-card-featured {
+  margin-bottom: 28px;
+}
+
+.videos .video-card-featured .video-frame {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 992px) {
+  /* Run the dark background behind the 100px side menu */
+  .videos {
+    margin-left: -100px;
+    padding-left: 100px;
+  }
+
+  .videos .video-card-featured {
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+  }
+
+  .videos .video-card-featured .video-info {
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .videos .video-card-featured h3 {
+    font-size: 30px;
+  }
+
+  .videos .video-card-featured p {
+    font-size: 16px;
+  }
+
+  .videos .video-card-featured .video-cta {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .videos .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Keep the menu icon readable over the dark section */
+@media (max-width: 991px) {
+  .mobile-nav-toggle:not(.bi-x) {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+  }
+}
+
+/* Phones: swipeable row, with the next card peeking in */
+@media (max-width: 767px) {
+  .videos {
+    padding: 60px 0;
+  }
+
+  .videos .video-grid {
+    display: flex;
+    gap: 16px;
+    margin: 0 -12px;
+    padding: 8px 12px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 12px;
+  }
+
+  .videos .video-grid .video-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .videos .video-card,
+  .videos .video-cta .bx-right-arrow-alt {
+    transition: none;
+  }
+
+  .videos .video-card:hover,
+  .videos .video-card:focus-visible {
+    transform: none;
+  }
 }
 
 /*--------------------------------------------------------------
