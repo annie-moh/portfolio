@@ -730,6 +730,63 @@ section {
 }
 
 /*--------------------------------------------------------------
+# Video Creatives
+--------------------------------------------------------------*/
+.videos .video-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 30px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(69, 80, 91, 0.12);
+}
+
+/* Height = the video's own ratio + Instagram's 54px header (its footer is cropped) */
+.videos .video-embed {
+  position: relative;
+  height: 0;
+  padding-bottom: calc(125% + 54px);
+}
+
+.videos .video-embed-wide {
+  padding-bottom: calc(56.25% + 54px);
+}
+
+.videos .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videos .video-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.videos .video-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #45505b;
+}
+
+.videos .video-info p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.videos .video-info a {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/*--------------------------------------------------------------
 # Portfolio Details
 --------------------------------------------------------------*/
 .portfolio-details {
